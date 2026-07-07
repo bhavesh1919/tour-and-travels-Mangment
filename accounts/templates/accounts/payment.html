@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pay ₹{{ total_amount }}</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <h2>Pay ₹{{ total_amount }}</h2>
+    <button id="rzp-button">Pay Now</button>
+
+    <script>
+    var options = {
+        "key": "{{ razorpay_key }}",
+        "amount": "{{ payment.amount }}",
+        "currency": "INR",
+        "name": "Travel App",
+        "description": "Trip Booking",
+        "order_id": "{{ payment.id }}",
+        "handler": function (response){
+            window.location.href = "/payment-success/?payment_id=" + response.razorpay_payment_id;
+        },
+        "theme": { "color": "#3399cc" }
+    };
+
+    var rzp = new Razorpay(options);
+    document.getElementById('rzp-button').onclick = function(e){
+        rzp.open();
+        e.preventDefault();
+    }
+    </script>
+</body>
+</html>

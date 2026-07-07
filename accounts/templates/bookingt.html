@@ -1,0 +1,223 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Book Texi</title>
+</head>
+<body>
+
+<h2>🚖 Book Texi</h2>
+
+<form method="POST" action="{% url 'bookingt' %}">
+    {% csrf_token %}
+
+    Name: <input type="text" name="name" required><br><br>
+
+    Phone: <input type="text" name="phone" required><br><br>
+
+    Pickup:
+    <select name="pickup">
+        <option value="ahmedabad">Ahmedabad</option>
+        <option value="surat">Surat</option>
+        <option value="vadodara">Vadodara</option>
+    </select><br><br>
+
+    Drop:
+    <select name="drop">
+        <option value="surat">Surat</option>
+        <option value="ahmedabad">Ahmedabad</option>
+        <option value="rajkot">Rajkot</option>
+    </select><br><br>
+
+    Date: <input type="date" name="date" required><br><br>
+
+    Cab Type:
+    <select name="cab_type">
+        <option value="prime">Prime</option>
+        <option value="suv">SUV</option>
+    </select><br><br>
+
+    <button type="submit">Calculate & Book</button>
+</form>
+
+</body>
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Texi</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #444;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #000;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .message {
+            background: #e6f7ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #0072ff;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 5px #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .info {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 🔙 TOP BAR -->
+    <div class="top-bar">
+        <a href="/user-dashboard/" class="back-btn">⬅ Back</a>
+        <h3>🚖 Texi</h3>
+    </div>
+
+    <!-- 💬 MESSAGE -->
+    <div class="message">
+        👋 Welcome! Do you want to book a Texi? Fill details below.
+    </div>
+
+    <h2>Book Texi</h2>
+
+    <form method="POST" action="{% url 'bookingt' %}">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Pickup</label>
+        <select name="pickup">
+            <option value="ahmedabad">Ahmedabad</option>
+            <option value="surat">Surat</option>
+            <option value="vadodara">Vadodara</option>
+        </select>
+
+        <label>Drop</label>
+        <select name="drop">
+            <option value="surat">Surat</option>
+            <option value="ahmedabad">Ahmedabad</option>
+            <option value="rajkot">Rajkot</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" name="date" required>
+
+        <label>Time</label>
+        <input type="time" name="time" required>
+
+        <label>Cab Type</label>
+<select name="cab_type">
+    <option value="prime" {% if cab == "prime" %}selected{% endif %}>Prime (₹11/km)</option>
+    <option value="suv" {% if cab == "suv" %}selected{% endif %}>SUV (₹14/km)</option>
+</select>
+        <button type="submit" class="btn">🚀 Calculate & Book</button>
+    </form>
+
+    <div class="info">
+        ⚠️ Minimum 300 km charge • Toll & Parking Extra
+    </div>
+
+</div>
+
+</body>
+</html>

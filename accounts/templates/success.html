@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            color: green;
+        }
+
+        .icon {
+            font-size: 50px;
+            color: green;
+            animation: bounce 1s infinite alternate;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .price {
+            color: #0072ff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #0072ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056cc;
+            transform: scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">✅</div>
+
+    <h2>Booking Confirmed</h2>
+
+    <p class="price">💰 Price: ₹{{ price }}</p>
+    <p>📏 Distance: {{ distance }} km</p>
+
+   <p>📧 Please check your email for booking details.</p>
+<p>🙏 Thank you for choosing our service.</p>
+    <p>⚠️ Toll & Parking Extra</p>
+
+    <a href="{% url 'user_dashboard' %}" class="btn">🏠 Back to Home</a>
+
+</div>
+
+</body>
+</html>

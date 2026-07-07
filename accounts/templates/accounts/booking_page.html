@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Booking Page</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f5f5;
+        }
+
+        .card {
+            max-width: 450px;
+            margin: auto;
+            margin-top: 50px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card shadow">
+
+        <h3 class="text-center">Booking</h3>
+        <hr>
+
+        <!-- DEBUG -->
+        <p style="color:red;">Service Type: {{ service_type }}</p>
+
+        <!-- ITEM -->
+        <h5>{{ item_name }}</h5>
+        <p>Price per person: ₹{{ base_amount }}</p>
+
+        <!-- PERSON -->
+        <div class="mb-3">
+            <label>No. of Persons:</label>
+            <input type="number" id="persons" value="1" min="1" class="form-control">
+        </div>
+
+        <!-- ROOM -->
+        <div class="mb-3" id="room-section" style="display:none;">
+            <label>Rooms (Max 3 persons per room):</label>
+            <input type="text" id="rooms" class="form-control" readonly>
+        </div>
+
+        <!-- TOTAL -->
+        <h5>Total: ₹<span id="total">{{ base_amount }}</span></h5>
+
+        <!-- BUTTON -->
+        <button class="btn btn-success mt-3 w-100" onclick="payNow()">Pay Now</button>
+
+    </div>
+
+    <!-- Razorpay -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+
+        // ✅ UPDATE BOOKING
+        function updateBooking() {
+
+            let persons = document.getElementById("persons").value;
+            let price = {{ base_amount }
+        };
+        let total = persons * price;
+
+        // ✅ FIXED (NO EXTRA QUOTES ISSUE)
+        let serviceType = "{{ service_type|lower }}".trim();
+
+        console.log("ServiceType:", serviceType);
+
+        if (serviceType === "hotel") {
+            document.getElementById("room-section").style.display = "block";
+
+            let rooms = Math.ceil(persons / 3);
+            document.getElementById("rooms").value = rooms;
+        } else {
+            document.getElementById("room-section").style.display = "none";
+        }
+
+        document.getElementById("total").innerText = total;
+}
+
+        // RUN
+        document.getElementById("persons").addEventListener("input", updateBooking);
+        updateBooking();
+
+
+        // ✅ PAYMENT
+        function payNow() {
+
+            let persons = document.getElementById("persons").value;
+            let total = persons * {{ base_amount }
+        };
+
+        fetch('/create_payment/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: new URLSearchParams({
+                amount: total
+            })
+        })
+            .then(res => res.json())
+            .then(data => {
+
+                var options = {
+                    "key": data.key,
+                    "amount": data.amount,
+                    "currency": "INR",
+                    "name": "Travel Booking",
+                    "description": "Payment",
+                    "order_id": data.order_id,
+
+                    "handler": function (response) {
+
+                        fetch('/payment-success/', {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded",
+                                "X-CSRFToken": "{{ csrf_token }}"
+                            },
+                            body: new URLSearchParams({
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_signature: response.razorpay_signature,
+                                service_type: "{{ service_type }}",
+                                service_id: "{{ service_id }}",
+                                number_of_persons: persons
+                            })
+                        })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.status === "success") {
+                                    window.location.href = data.redirect_url;
+                                }
+                            });
+
+                    }
+                };
+
+                var rzp1 = new Razorpay(options);
+                rzp1.open();
+
+            });
+
+}
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Texi Chat</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            margin: 0;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            color: white;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #444;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #000;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin: 0;
+        }
+
+        .chat-box {
+            width: 400px;
+            height: 500px;
+            margin: 20px auto;
+            background: #ece5dd;
+            border-radius: 15px;
+            padding: 15px;
+            overflow-y: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        .msg {
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 10px;
+            max-width: 75%;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .bot {
+            background: white;
+        }
+
+        .user {
+            background: #dcf8c6;
+            margin-left: auto;
+        }
+
+        .buttons {
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #128C7E;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #075e54;
+            transform: scale(1.1);
+        }
+
+        .welcome {
+            text-align: center;
+            background: #d9fdd3;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔙 TOP BAR -->
+<div class="top-bar">
+    <a href="/user-dashboard/" class="back-btn">⬅ Back</a>
+    <h2>🚖 Texi Chat</h2>
+    <div></div>
+</div>
+
+<div class="chat-box" id="chat">
+
+    <!-- 💬 START MESSAGE -->
+    <div class="welcome">
+        👋 Welcome! Do you want to book a Texi?
+    </div>
+
+    <div class="msg bot">Select Cab Type</div>
+
+    <div class="buttons">
+        <button class="btn" onclick="sendChoice('prime')">Prime</button>
+        <button class="btn" onclick="sendChoice('suv')">SUV</button>
+    </div>
+</div>
+
+<script>
+let selectedCab = "";
+
+function addMessage(text, type) {
+    let chat = document.getElementById("chat");
+
+    let msg = document.createElement("div");
+    msg.className = "msg " + type;
+    msg.innerText = text;
+
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function addButtons() {
+    let chat = document.getElementById("chat");
+
+    let div = document.createElement("div");
+    div.className = "buttons";
+
+    div.innerHTML = `
+        <button class="btn" onclick="sendChoice('yes')">Yes</button>
+        <button class="btn" onclick="sendChoice('no')">No</button>
+    `;
+
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function sendChoice(choice) {
+    addMessage(choice, "user");
+
+    fetch(`/get-response/?choice=${choice}&cab=${selectedCab}`)
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.cab) {
+            selectedCab = data.cab;
+        }
+
+        if (data.redirect) {
+            window.location.href = data.redirect;
+            return;
+        }
+
+        addMessage(data.message, "bot");
+
+        if (data.next === "confirm") {
+            addButtons();
+        }
+    });
+}
+</script>
+
+</body>
+</html>

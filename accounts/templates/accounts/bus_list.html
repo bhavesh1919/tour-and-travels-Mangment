@@ -1,0 +1,326 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus List - Travel App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); min-height: 100vh; }
+        .dashboard-card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .header { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: white; padding: 20px; border-radius: 15px 15px 0 0; }
+        .btn-custom { border-radius: 25px; padding: 8px 20px; font-weight: bold; transition: all 0.3s; }
+        .btn-custom:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .table { border-radius: 10px; overflow: hidden; }
+        .table thead th { background: #f8f9fa; border: none; }
+        .table tbody tr:hover { background: #f1f3f4; }
+                .sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:#fff;
+    padding:25px 15px;
+}
+.sidebar h3{
+    font-weight:700;
+    text-align:center;
+}
+.sidebar a{
+    display:block;
+    color:#fff;
+    padding:12px 18px;
+    border-radius:10px;
+    margin:8px 0;
+    text-decoration:none;
+    transition:.3s;
+}
+.sidebar a:hover{
+    background:rgba(255,255,255,.2);
+    transform:translateX(5px);
+}
+    </style>
+</head>
+<body>
+     <div class="sidebar">
+    <h3><i class="fa-solid fa-plane-departure"></i> Travel Admin</h3>
+    <hr>
+
+    <a href="{% url 'bus_list' %}">
+        <i class="fa-solid fa-bus"></i> Manage Buses
+    </a>
+    <a href="{% url 'flight_list' %}">
+        <i class="fa-solid fa-plane"></i> Manage Flights
+    </a>
+    <a href="{% url 'hotel_list' %}">
+        <i class="fa-solid fa-hotel"></i> Manage Hotels
+    </a>
+    <a href="{% url 'package_list' %}">
+        <i class="fa-solid fa-suitcase"></i> Manage Packages
+    </a>
+
+    <hr>
+    <a href="{% url 'logout' %}" class="text-danger fw-bold">
+        <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+
+    <div class="container-fluid py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="dashboard-card">
+                    <div class="header">
+                        <h2 class="mb-0"><i class="fas fa-bus"></i> Bus List</h2>
+                        <p class="mb-0">View and manage buses.</p>
+                    </div>
+                    <div class="p-4">
+                        {% if user.is_superuser or user.profile.role == 'traveler' %}
+                        <a href="{% url 'bus_create' %}" class="btn btn-primary btn-custom mb-3"><i class="fas fa-plus"></i> Add Bus</a>
+                        {% endif %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Source</th>
+                                        <th>Destination</th>
+                                        <th>Departure Time</th>
+                                        <th>Arrival Time</th>
+                                        <th>Price</th>
+                                        <th>Slots Available</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for bus in buses %}
+                                    <tr>
+                                        <td>{{ bus.name }}</td>
+                                        <td>{{ bus.source }}</td>
+                                        <td>{{ bus.destination }}</td>
+                                        <td>{{ bus.departure_time }}</td>
+                                        <td>{{ bus.arrival_time }}</td>
+                                        <td>${{ bus.price }}</td>
+                                        <td>{{ bus.slots_available }}</td>
+                                        <td>
+                                            {% if user.is_superuser or bus.traveler == user %}
+                                            <a href="{% url 'bus_update' bus.pk %}" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
+                                            <a href="{% url 'bus_delete' bus.pk %}" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-center">
+                            <a href="{% url 'logout' %}" class="btn btn-danger btn-custom"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus List | Travel Admin</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f4f6fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Sidebar */
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:#fff;
+    padding:25px 15px;
+}
+.sidebar h3{
+    text-align:center;
+    font-weight:700;
+}
+.sidebar a{
+    display:block;
+    color:#fff;
+    padding:12px 18px;
+    border-radius:10px;
+    margin:8px 0;
+    text-decoration:none;
+    transition:.3s;
+}
+.sidebar a:hover{
+    background:rgba(255,255,255,.2);
+    transform:translateX(6px);
+}
+
+/* Main Content */
+.main{
+    margin-left:270px;
+    padding:30px;
+}
+
+/* Card */
+.dashboard-card{
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.1);
+    animation:fadeUp .6s ease;
+}
+.header{
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    color:#fff;
+    padding:22px;
+    border-radius:18px 18px 0 0;
+}
+
+/* Buttons */
+.btn-round{
+    border-radius:25px;
+    padding:8px 18px;
+    transition:.3s;
+}
+.btn-round:hover{
+    transform:translateY(-3px);
+}
+
+/* Table */
+.table th{
+    background:#eef2ff;
+}
+.table tr:hover{
+    background:#f8faff;
+}
+
+/* Animation */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+    .main{
+        margin-left:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3><i class="fa-solid fa-road"></i> Travel Admin</h3>
+    <hr>
+<a href="{% url 'admin_dashboard' %}">
+    <i class="fa-solid fa-house"></i> Dashboard
+</a>
+    <a href="{% url 'bus_list' %}">
+        <i class="fa-solid fa-bus"></i> Manage Buses
+    </a>
+    <a href="{% url 'flight_list' %}">
+        <i class="fa-solid fa-plane"></i> Manage Flights
+    </a>
+    <a href="{% url 'hotel_list' %}">
+        <i class="fa-solid fa-hotel"></i> Manage Hotels
+    </a>
+    <a href="{% url 'package_list' %}">
+        <i class="fa-solid fa-suitcase"></i> Manage Packages
+    </a>
+
+    <hr>
+    <a href="{% url 'logout' %}" class="fw-bold text-warning">
+        <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<div class="dashboard-card">
+    <div class="header">
+        <h3><i class="fa-solid fa-bus"></i> Bus Management</h3>
+        <small>View, add & manage bus services</small>
+    </div>
+
+    <div class="p-4">
+
+        {% if user.is_superuser or user.profile.role == 'traveler' %}
+        <a href="{% url 'bus_create' %}" class="btn btn-primary btn-round mb-3">
+            <i class="fa fa-plus"></i> Add Bus
+        </a>
+        {% endif %}
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Route</th>
+                        <th>Departure</th>
+                        <th>Arrival</th>
+                        <th>Price</th>
+                        <th>Seats</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for bus in buses %}
+                    <tr>
+                        <td><strong>{{ bus.name }}</strong></td>
+                        <td>{{ bus.source }} → {{ bus.destination }}</td>
+                        <td>{{ bus.departure_time }}</td>
+                        <td>{{ bus.arrival_time }}</td>
+                        <td>₹{{ bus.price }}</td>
+                        <td>{{ bus.slots_available }}</td>
+                        <td>
+                        {% if user.is_superuser or bus.traveler == user %}
+                            <a href="{% url 'bus_update' bus.pk %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="{% url 'bus_delete' bus.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No buses available
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>

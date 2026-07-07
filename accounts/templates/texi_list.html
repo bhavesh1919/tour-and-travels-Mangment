@@ -1,0 +1,176 @@
+{% comment %} <h2>🚖 Texi Booking List</h2>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Route</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b.name }}</td>
+    <td>{{ b.pickup }} → {{ b.drop }}</td>
+    <td>{{ b.status }}</td>
+
+    <td>
+        {% if b.status == 'pending' %}
+            <a href="{% url 'confirm_texi' b.id %}">Confirm</a>
+            <a href="{% url 'reject_texi' b.id %}">Reject</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table> {% endcomment %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Texi Booking List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2a5298;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr {
+            transition: 0.3s;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+            transform: scale(1.01);
+        }
+
+        /* STATUS COLORS */
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .confirmed {
+            color: green;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 6px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .confirm {
+            background: green;
+        }
+
+        .reject {
+            background: red;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        /* ANIMATION */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>🚖 Texi Booking List</h2>
+
+<div class="container">
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Route</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b.name }}</td>
+
+    <td>{{ b.pickup }} → {{ b.drop }}</td>
+
+    <td>
+        <span class="{{ b.status }}">
+            {{ b.status|title }}
+        </span>
+    </td>
+
+    <td>
+        {% if b.status == 'pending' %}
+            <a href="{% url 'confirm_texi' b.id %}" class="btn confirm">✔ Confirm</a>
+            <a href="{% url 'reject_texi' b.id %}" class="btn reject">✖ Reject</a>
+        {% else %}
+            ✔ Done
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

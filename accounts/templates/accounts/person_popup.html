@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Details</title>
+
+<!-- ✅ Google Font (NEW STYLE) -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* Glass Card */
+.container {
+    width: 380px;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.service-name {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg, #ff7e5f, #feb47b);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Back */
+.back {
+    margin-top: 15px;
+    display: inline-block;
+    color: white;
+    font-size: 13px;
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.back:hover {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Booking Details</h2>
+
+    <div class="service-name">
+        {{ service.name }}
+    </div>
+
+    <div class="price">
+        ₹{{ service.price }} / person
+    </div>
+
+  <form method="POST">
+  {% csrf_token %}
+
+  <h2>{{ service.name }}</h2>
+
+  <input type="number" name="persons" min="1" placeholder="Enter number of persons" required>
+
+  <button type="submit">Continue to Payment →</button>
+</form>
+</div>
+
+</body>
+</html>

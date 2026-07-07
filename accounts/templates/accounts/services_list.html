@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services List - Travel App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar a {
+            color: #fff !important;
+            font-weight: 600;
+        }
+
+
+        /* NAVBAR BUTTON HOVER EFFECT */
+        .navbar .btn {
+            transition: all 0.3s ease;
+        }
+
+        /* Dashboard Hover */
+        .navbar .btn-outline-light:hover {
+            background: #00c6ff;
+            color: #fff !important;
+            border-color: #00c6ff;
+        }
+
+        /* Custom Package Hover */
+        .navbar .btn-light:hover {
+            background: #ff512f;
+            color: #fff !important;
+            border-color: #ff512f;
+        }
+
+        /* Logout Hover */
+        .navbar .btn-outline-light:last-child:hover {
+            background: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .dashboard-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 40px;
+            animation: fadeUp 0.9s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 25px 30px;
+            color: #fff;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .btn-custom {
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .table thead th {
+            background: #f8f9fa;
+            border: none;
+        }
+
+        .table tbody tr:hover {
+            background: #f1f3f4;
+            transition: 0.3s;
+        }
+
+        .service-icon {
+            margin-right: 8px;
+        }
+
+        h5 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .text-center a {
+            margin-top: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+
+            <!-- LOGO -->
+            <a class="navbar-brand fw-bold text-white" href="#">
+                <i class="fas fa-suitcase-rolling"></i> Travel App
+            </a>
+
+            <!-- BUTTONS -->
+            <div class="ms-auto">
+                <a href="{% url 'user_dashboard' %}" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+
+                <a href="{% url 'custom_booking' %}" class="btn btn-warning btn-sm me-2">
+                    <i class="fas fa-suitcase-rolling"></i> Custom Package
+                </a>
+
+                <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="dashboard-card">
+                    <div class="header">
+                        <h2><i class="fas fa-list"></i> Available Services</h2>
+                        <p>Browse and book travel services</p>
+                    </div>
+                    <div class="p-4">
+                        <!-- SEARCH FORM -->
+                        <form method="get" class="d-flex justify-content-center mb-4">
+                            <input type="text" name="destination" value="{{ destination }}" placeholder="Destination"
+                                class="form-control me-2" style="max-width:200px;">
+                            <input type="time" name="time" value="{{ time }}" class="form-control me-2"
+                                style="max-width:150px;">
+                            <button type="submit" class="btn btn-primary btn-custom">Search</button>
+                        </form>
+
+                        <div class="row">
+                            <!-- BUSES -->
+                            <div class="col-md-6 mb-4">
+                                <h5><i class="fas fa-bus service-icon text-primary"></i> Buses</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Source</th>
+                                                <th>Destination</th>
+                                                <th>Price</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for bus in buses %}
+                                            <tr>
+                                                <td>{{ bus.name }}</td>
+                                                <td>{{ bus.source }}</td>
+                                                <td>{{ bus.destination }}</td>
+                                                <td>₹{{ bus.price }}</td>
+                                                <td>
+                                                    <a href="{% url 'book_service' 'bus' bus.pk %}"
+                                                        class="btn btn-sm btn-primary">Book</a>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="5" class="text-center">No buses available</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- FLIGHTS -->
+                            <div class="col-md-6 mb-4">
+                                <h5><i class="fas fa-plane service-icon text-success"></i> Flights</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Source</th>
+                                                <th>Destination</th>
+                                                <th>Price</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for flight in flights %}
+                                            <tr>
+                                                <td>{{ flight.name }}</td>
+                                                <td>{{ flight.source }}</td>
+                                                <td>{{ flight.destination }}</td>
+                                                <td>₹{{ flight.price }}</td>
+                                                <td>
+                                                    <a href="{% url 'book_service' 'flight' flight.pk %}"
+                                                        class="btn btn-sm btn-success">Book</a>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="5" class="text-center">No flights available</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- HOTELS -->
+                            <div class="col-md-6 mb-4">
+                                <h5><i class="fas fa-hotel service-icon text-warning"></i> Hotels</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Location</th>
+                                                <th>Price</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for hotel in hotels %}
+                                            <tr>
+                                                <td>{{ hotel.name }}</td>
+                                                <td>{{ hotel.location }}</td>
+                                                <td>₹{{ hotel.price }}</td>
+                                                <td>
+                                                    <a href="{% url 'book_service' 'hotel' hotel.pk %}"
+                                                        class="btn btn-sm btn-warning">Book</a>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="4" class="text-center">No hotels available</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- PACKAGES -->
+                            <div class="col-md-6 mb-4">
+                                <h5><i class="fas fa-suitcase service-icon text-info"></i> Packages</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Description</th>
+                                                <th>Price</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for package in packages %}
+                                            <tr>
+                                                <td>{{ package.name }}</td>
+                                                <td>{{ package.description|truncatechars:50 }}</td>
+                                                <td>₹{{ package.price }}</td>
+                                                <td>
+                                                    <a href="{% url 'book_service' 'package' package.pk %}"
+                                                        class="btn btn-sm btn-info">Book</a>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="4" class="text-center">No packages available</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <a href="{% url 'user_dashboard' %}" class="btn btn-secondary btn-custom">Back to
+                                Dashboard</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

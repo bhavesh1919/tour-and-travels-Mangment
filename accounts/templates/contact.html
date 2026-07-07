@@ -1,0 +1,546 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f5f7fa;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            margin-bottom: 10px;
+        }
+
+        .back-btn a {
+            text-decoration: none;
+            background: #6c757d;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .back-btn a:hover {
+            background: #5a6268;
+        }
+
+        /* Layout */
+        .contact-wrapper {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .map, .form-box {
+            flex: 1;
+            min-width: 280px;
+            height: auto; /* FIX: remove fixed height */
+        }
+
+        /* Form box */
+        .form-box {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Small inputs */
+        form input, form textarea {
+            width: 100%;
+            padding: 5px 7px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 13px;
+        }
+
+        textarea {
+            height: 70px; /* smaller */
+            resize: none;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            padding: 7px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        /* Map fix */
+        iframe {
+            height: 100%;
+            min-height: 300px;
+            border-radius: 10px;
+        }
+
+        /* Info Section */
+        .info {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            width: 230px;
+            text-align: center;
+            box-shadow: 0px 5px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Team */
+        .team {
+            margin-top: 30px;
+        }
+
+        .team-members {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .member {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            width: 180px;
+            text-align: center;
+            box-shadow: 0px 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .member img {
+            width: 100%;
+            border-radius: 50%;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            margin: 15% auto;
+            width: 300px;
+            text-align: center;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ✅ Back Button -->
+    <div class="back-btn">
+        <a href="javascript:history.back()">⬅ Back</a>
+    </div>
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-wrapper">
+
+        <!-- MAP -->
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18..."
+            width="100%" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-box">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="info">
+        <div class="info-box">
+            <h4>📍 Address</h4>
+            <p>Koteshwar, Ahmedabad</p>
+        </div>
+
+        <div class="info-box">
+            <h4>📞 Phone</h4>
+            <p>+91 9876543210</p>
+        </div>
+
+        <div class="info-box">
+            <h4>📧 Email</h4>
+            <p>info@example.com</p>
+        </div>
+    </div>
+
+    <!-- TEAM -->
+    <div class="team">
+        <h2>Our Team</h2>
+
+        <div class="team-members">
+            <div class="member">
+                <img src="https://via.placeholder.com/150">
+                <h4>Bhavesh Thakor</h4>
+                <p>Manager</p>
+            </div>
+
+            <div class="member">
+                <img src="https://via.placeholder.com/150">
+                <h4>Kirtan Gurjar</h4>
+                <p>Support</p>
+            </div>
+
+            <div class="member">
+                <img src="https://via.placeholder.com/150">
+                <h4>Mayur Zanzrukiya</h4>
+                <p>Developer</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <h3>✅ Message Sent!</h3>
+        <p>We will contact you soon.</p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+function closeModal() {
+    document.getElementById("successModal").style.display = "none";
+}
+
+{% if success %}
+document.getElementById("successModal").style.display = "block";
+{% endif %}
+</script>
+
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: linear-gradient(-45deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            margin-bottom: 10px;
+        }
+
+        .back-btn a {
+            text-decoration: none;
+            background: rgba(0,0,0,0.4);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .back-btn a:hover {
+            background: black;
+        }
+
+        /* Layout */
+        .contact-wrapper {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Glass Effect */
+        .map, .form-box {
+            flex: 1;
+            min-width: 280px;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            padding: 15px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        /* Inputs */
+        form input, form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 70px;
+            resize: none;
+        }
+
+        /* Button */
+        button {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Info */
+        .info {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-box {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.3);
+            padding: 15px;
+            border-radius: 15px;
+            width: 220px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Team */
+        .team {
+            margin-top: 30px;
+        }
+
+        .team-members {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .member {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.3);
+            padding: 15px;
+            border-radius: 15px;
+            width: 180px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .member:hover {
+            transform: scale(1.05);
+        }
+
+        .member img {
+            width: 100%;
+            border-radius: 50%;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            margin: 15% auto;
+            width: 300px;
+            border-radius: 10px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Back Button -->
+    <div class="back-btn">
+        <a href="javascript:history.back()">⬅ Back</a>
+    </div>
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-wrapper">
+
+        <!-- MAP -->
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.2156255092355!2d72.49883679999999!3d22.979097099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9abdd9831c27%3A0x39dd7901aa9da38e!2sKoteshwar%20Society%20Part%201%20%26%202!5e0!3m2!1sen!2sin!4v1774844769648!5m2!1sen!2sin"></iframe>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-box">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="info">
+        <div class="info-box">
+            <h4>📍 Address</h4>
+            <p>Koteshwar, Ahmedabad</p>
+        </div>
+
+        <div class="info-box">
+            <h4>📞 Phone</h4>
+            <p>+91 8156006343</p>
+        </div>
+
+        <div class="info-box">
+            <h4>📧 Email</h4>
+            <p>gurjarkirtan@gmail.com</p>
+        </div>
+    </div>
+
+    <!-- TEAM -->
+    <div class="team">
+        <h2>Our Team</h2>
+
+        <div class="team-members">
+            <div class="member">
+                <img src="https://via.placeholder.com/150">
+                <h4>Bhavesh Thakor</h4>
+                <p>Manager</p>
+            </div>
+
+            <div class="member">
+                <img src="https://via.placeholder.com/150">
+                <h4>Kirtan Gurjar</h4>
+                <p>Support</p>
+            </div>
+
+            <div class="member">
+                <img src="https://via.placeholder.com/150">
+                <h4>Mayur Zanzrukiya</h4>
+                <p>Developer</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <h3>✅ Message Sent!</h3>
+        <p>We will contact you soon.</p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+function closeModal() {
+    document.getElementById("successModal").style.display = "none";
+}
+
+{% if success %}
+document.getElementById("successModal").style.display = "block";
+{% endif %}
+</script>
+
+</body>
+</html>

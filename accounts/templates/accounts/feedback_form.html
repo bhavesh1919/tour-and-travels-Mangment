@@ -1,0 +1,565 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Travel App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); min-height: 100vh; }
+        .dashboard-card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .header { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: white; padding: 20px; border-radius: 15px 15px 0 0; }
+        .btn-custom { border-radius: 25px; padding: 8px 20px; font-weight: bold; transition: all 0.3s; }
+        .btn-custom:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="dashboard-card">
+                    <div class="header">
+                        <h2 class="mb-0"><i class="fas fa-comment"></i> Submit Feedback</h2>
+                        <p class="mb-0">We value your feedback!</p>
+                    </div>
+                    <div class="p-4">
+                        <form method="post">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-primary btn-custom">Submit Feedback</button>
+                            <a href="{% url 'user_dashboard' %}" class="btn btn-secondary btn-custom">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> {% endcomment %}
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Travel App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .feedback-header {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            padding: 30px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .feedback-header i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .feedback-header h2 {
+            font-weight: 700;
+        }
+
+        .feedback-body {
+            padding: 30px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        input, textarea, select {
+            border-radius: 12px !important;
+            padding: 10px !important;
+        }
+
+        .btn-custom {
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .rating-stars {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .rating-stars i {
+            color: #ffc107;
+            font-size: 22px;
+            margin: 0 2px;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="feedback-card">
+
+                <!-- HEADER -->
+                <div class="feedback-header">
+                    <i class="fas fa-comments"></i>
+                    <h2>Share Your Experience</h2>
+                    <p class="mb-0">Your feedback helps us improve ✨</p>
+                </div>
+
+                <!-- BODY -->
+                <div class="feedback-body">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-success btn-custom">
+                                <i class="fas fa-paper-plane"></i> Submit
+                            </button>
+                            <a href="{% url 'user_dashboard' %}" class="btn btn-secondary btn-custom">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                    <div class="footer-text">
+                        Thank you for helping us make travel better 🌍
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> {% endcomment %}
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Travel App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .feedback-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .feedback-header {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            padding: 30px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .feedback-header i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .feedback-header h2 {
+            font-weight: 700;
+        }
+
+        .feedback-body {
+            padding: 30px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        input, textarea, select {
+            border-radius: 12px !important;
+            padding: 10px !important;
+        }
+
+        .btn-custom {
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .rating-stars {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .rating-stars i {
+            color: #ffc107;
+            font-size: 22px;
+            margin: 0 2px;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="feedback-card">
+
+                <!-- HEADER -->
+                <div class="feedback-header">
+                    <i class="fas fa-comments"></i>
+                    <h2>Share Your Experience</h2>
+                    <p class="mb-0">Your feedback helps us improve ✨</p>
+                </div>
+
+                <!-- BODY -->
+                <div class="feedback-body">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-success btn-custom">
+                                <i class="fas fa-paper-plane"></i> Submit
+                            </button>
+                            <a href="{% url 'user_dashboard' %}" class="btn btn-secondary btn-custom">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                    <div class="footer-text">
+                        Thank you for helping us make travel better 🌍
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feedback - Travel App</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+/* 🌌 Animated Background */
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #6a11cb, #2575fc);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 💫 Floating Circles */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    animation: float 6s infinite ease-in-out;
+}
+
+.circle.small { width: 80px; height: 80px; top: 10%; left: 10%; }
+.circle.large { width: 150px; height: 150px; bottom: 10%; right: 10%; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* 🧊 Card */
+.feedback-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    overflow: hidden;
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 🎀 Header */
+.feedback-header {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+.feedback-header i {
+    font-size: 45px;
+    margin-bottom: 10px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ✏️ Body */
+.feedback-body {
+    padding: 30px;
+}
+
+/* ⭐ Interactive Stars */
+.rating-stars {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.rating-stars i {
+    font-size: 26px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.rating-stars i.active,
+.rating-stars i:hover,
+.rating-stars i:hover ~ i {
+    color: #ffc107;
+    transform: scale(1.2);
+}
+
+/* ✨ Inputs */
+input, textarea, select {
+    border-radius: 12px !important;
+    padding: 12px !important;
+    border: none;
+    background: rgba(255,255,255,0.8);
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    background: white;
+    box-shadow: 0 0 10px rgba(255,118,136,0.6);
+    transform: scale(1.02);
+}
+
+/* 🚀 Buttons */
+.btn-custom {
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    border: none;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+}
+
+/* 📝 Footer */
+.footer-text {
+    text-align: center;
+    font-size: 14px;
+    color: #eee;
+    margin-top: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 💫 Background Effects -->
+<div class="circle small"></div>
+<div class="circle large"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="feedback-card">
+
+                <!-- HEADER -->
+                <div class="feedback-header">
+                    <i class="fas fa-comments"></i>
+                    <h2>Share Your Experience</h2>
+                    <p>Your feedback helps us improve ✨</p>
+                </div>
+
+                <!-- BODY -->
+                <div class="feedback-body">
+
+                    <!-- ⭐ Interactive Rating -->
+                    <div class="rating-stars" id="stars">
+                        <i class="fas fa-star" data-value="1"></i>
+                        <i class="fas fa-star" data-value="2"></i>
+                        <i class="fas fa-star" data-value="3"></i>
+                        <i class="fas fa-star" data-value="4"></i>
+                        <i class="fas fa-star" data-value="5"></i>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-success btn-custom">
+                                <i class="fas fa-paper-plane"></i> Submit
+                            </button>
+
+                            <a href="{% url 'user_dashboard' %}" class="btn btn-secondary btn-custom">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                    <div class="footer-text">
+                        Thank you for helping us improve 🌍
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+/* ⭐ Star Rating Click Logic */
+const stars = document.querySelectorAll("#stars i");
+
+stars.forEach((star, index) => {
+    star.addEventListener("click", () => {
+        stars.forEach(s => s.classList.remove("active"));
+        for (let i = 0; i <= index; i++) {
+            stars[i].classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

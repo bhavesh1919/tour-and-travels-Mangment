@@ -1,0 +1,576 @@
+{% comment %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Chatbot</title>
+    <style>
+        /* Container for the chatbot */
+        .chat-box {
+            width: 350px;
+            max-width: 100%;
+            height: 500px;
+            background: #f5f5f5;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+
+        .chat-box h3 {
+            background: #4CAF50;
+            color: #fff;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Chat bubbles */
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.3s forwards;
+        }
+
+        .message.user {
+            background: #4CAF50;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .message.bot {
+            background: #e0e0e0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        /* Typing animation for bot */
+        .typing {
+            width: 60px;
+            height: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .typing span {
+            display: block;
+            width: 8px;
+            height: 8px;
+            background: #888;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        .typing span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes blink {
+
+            0%,
+            80%,
+            100% {
+                opacity: 0;
+            }
+
+            40% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Input area */
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+            background: #fff;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .chat-input button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #4CAF50;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-box">
+        <h3>Travel Chatbot</h3>
+        <div class="messages" id="messages">
+            <div class="message bot">{{ initial_message }}</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user_input" placeholder="Type a city name..." />
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let userInput = document.getElementById('user_input').value;
+            if (userInput.trim() === '') return;
+
+            const msgBox = document.getElementById('messages');
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = userInput;
+            msgBox.appendChild(userMsg);
+            msgBox.scrollTop = msgBox.scrollHeight;
+
+            // Add bot typing animation
+            const typingMsg = document.createElement('div');
+            typingMsg.className = 'message bot';
+            typingMsg.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+            msgBox.appendChild(typingMsg);
+            msgBox.scrollTop = msgBox.scrollHeight;
+
+            document.getElementById('user_input').value = '';
+
+            // Fetch bot response from Django view
+            fetch("{% url 'get_response' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": "{{ csrf_token }}"
+                },
+                body: "message=" + encodeURIComponent(userInput)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    typingMsg.remove(); // Remove typing animation
+
+                    // Add bot response
+                    const botMsg = document.createElement('div');
+                    botMsg.className = 'message bot';
+                    botMsg.textContent = data.bot_message;
+                    msgBox.appendChild(botMsg);
+                    msgBox.scrollTop = msgBox.scrollHeight;
+                });
+        }
+
+        // Send message on Enter key
+        document.getElementById('user_input').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent newline
+                sendMessage();
+            }
+        });
+    </script>
+
+</body>
+
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Chatbot</title>
+
+    <style>
+        /* 🌌 Animated Background */
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6a11cb, #2575fc);
+            background-size: 400% 400%;
+            animation: bgMove 10s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        @keyframes bgMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* 🧊 Chat Container */
+        .chat-box {
+            width: 380px;
+            height: 550px;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /*top nVIGTION*/
+
+        /* 🔷 Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #6a11cb, #8e44ad);
+            /* MATCHED with background */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            z-index: 1000;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Links */
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Fix chat position (IMPORTANT) */
+        .chat-box {
+            margin-top: 80px;
+        }
+
+        /* 🎀 Header */
+        .chat-header {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            padding: 15px;
+            color: #fff;
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* 💬 Messages */
+        .messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* 🗨️ Message Bubble */
+        .message {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            max-width: 85%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 👤 Avatars */
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* 🤖 Bot */
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.bot .bubble {
+            background: rgba(255, 255, 255, 0.8);
+            color: #333;
+        }
+
+        /* 🙋 User */
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.user .bubble {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: #fff;
+        }
+
+        /* Bubble */
+        .bubble {
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        /* ✍️ Typing */
+        .typing {
+            display: flex;
+            gap: 5px;
+        }
+
+        .typing span {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: bounce 1s infinite;
+        }
+
+        .typing span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* 📝 Input */
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            transition: 0.3s;
+        }
+
+        .chat-input input:focus {
+            box-shadow: 0 0 10px rgba(67, 233, 123, 0.6);
+        }
+
+        /* 🚀 Send Button */
+        .chat-input button {
+            margin-left: 10px;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="logo">✈️ Travel App</div>
+
+        <div class="nav-links">
+            <a href="{% url 'user_dashboard' %}">Dashboard</a>
+            <a href="{% url 'services_list' %}">All Services</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+    <div class="chat-box">
+
+        <div class="chat-header">🤖 Travel Assistant</div>
+
+        <div class="messages" id="messages">
+
+            <div class="message bot">
+                <div class="avatar">🤖</div>
+                <div class="bubble">{{ initial_message }}</div>
+            </div>
+
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="user_input" placeholder="Ask about cities, flights..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        function sendMessage() {
+            let input = document.getElementById('user_input');
+            let text = input.value.trim();
+            if (!text) return;
+
+            const msgBox = document.getElementById('messages');
+
+            // User message
+            msgBox.innerHTML += `
+        <div class="message user">
+            <div class="avatar">🙋</div>
+            <div class="bubble">${text}</div>
+        </div>
+    `;
+
+            input.value = "";
+            msgBox.scrollTop = msgBox.scrollHeight;
+
+            // Typing animation
+            const typingHTML = `
+        <div class="message bot" id="typing">
+            <div class="avatar">🤖</div>
+            <div class="bubble">
+                <div class="typing"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    `;
+            msgBox.innerHTML += typingHTML;
+            msgBox.scrollTop = msgBox.scrollHeight;
+
+            fetch("{% url 'get_response' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": "{{ csrf_token }}"
+                },
+                body: "message=" + encodeURIComponent(text)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("typing").remove();
+
+                    msgBox.innerHTML += `
+            <div class="message bot">
+                <div class="avatar">🤖</div>
+                <div class="bubble">${data.bot_message}</div>
+            </div>
+        `;
+                    msgBox.scrollTop = msgBox.scrollHeight;
+                });
+        }
+
+        // Enter key send
+        document.getElementById('user_input').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
